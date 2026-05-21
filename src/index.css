@@ -7,6 +7,17 @@
 
 body {
   font-family: Arial, sans-serif;
+  /* Suaviza a transição entre as cores do tema */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Classes de tema adicionadas pelo useEffect do ThemeContext */
+.tema-claro {
   background-color: #f9f9f9;
   color: #333;
+}
+
+.tema-escuro {
+  background-color: #222;
+  color: #f9f9f9;
 }
