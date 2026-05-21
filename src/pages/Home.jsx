@@ -8,14 +8,14 @@ export default function Home() {
 
   // 2. useEffect simula o carregamento dos dados quando a página abre
   useEffect(() => {
-    // Array com os dados mockados que você solicitou
+    // Usando o serviço 'placehold.co' que é muito mais estável que o 'via.placeholder.com'
     const filmesMock = [
-      { id: 1, titulo: 'Senhor dos Anéis', poster: 'https://via.placeholder.com/300x450/1a1a1a/ffffff?text=Senhor+dos+Anéis' },
-      { id: 2, titulo: 'O Hobbit', poster: 'https://via.placeholder.com/300x450/1a1a1a/ffffff?text=O+Hobbit' },
-      { id: 3, titulo: 'Duna', poster: 'https://via.placeholder.com/300x450/1a1a1a/ffffff?text=Duna' },
-      { id: 4, titulo: 'Blade Runner', poster: 'https://via.placeholder.com/300x450/1a1a1a/ffffff?text=Blade+Runner' },
-      { id: 5, titulo: 'Lucy', poster: 'https://via.placeholder.com/300x450/1a1a1a/ffffff?text=Lucy' },
-      { id: 6, titulo: 'Avatar', poster: 'https://via.placeholder.com/300x450/1a1a1a/ffffff?text=Avatar' }
+      { id: 1, titulo: 'Senhor dos Anéis', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=Senhor+dos+Anéis' },
+      { id: 2, titulo: 'O Hobbit', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=O+Hobbit' },
+      { id: 3, titulo: 'Duna', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=Duna' },
+      { id: 4, titulo: 'Blade Runner', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=Blade+Runner' },
+      { id: 5, titulo: 'Lucy', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=Lucy' },
+      { id: 6, titulo: 'Avatar', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=Avatar' }
     ];
 
     // O setTimeout simula a demora de uma requisição na internet (1 segundo)

@@ -3,9 +3,10 @@ import Header from './components/Header';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Favoritos from './pages/Favoritos';
+import DetalhesFilme from './pages/DetalhesFilme'; // Importamos a página de detalhes
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthProvider } from './contexts/AuthContext';
-import RotaProtegida from './routes/RotaProtegida'; // Importamos nossa nova barreira de segurança
+import RotaProtegida from './routes/RotaProtegida';
 
 function App() {
   return (
@@ -19,11 +20,12 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             
+            {/* Adicionando a rota dinâmica para a página de detalhes do filme */}
+            <Route path="/filme/:id" element={<DetalhesFilme />} />
+            
             {/* --- Rotas Privadas (Apenas logados) --- */}
-            {/* Envelopamos as rotas que queremos proteger dentro do elemento RotaProtegida */}
             <Route element={<RotaProtegida />}>
               <Route path="/favoritos" element={<Favoritos />} />
-              {/* Se tivéssemos outras rotas privadas como '/perfil', colocaríamos aqui dentro também */}
             </Route>
           </Routes>
         </BrowserRouter>
