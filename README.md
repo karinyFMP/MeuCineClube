@@ -6,24 +6,6 @@ A aplicação permite que os usuários visualizem uma lista de filmes em cartaz,
 
 ---
 
-## 📸 Capturas de Tela (Screenshots)
-
-*(Adicione suas capturas de tela aqui substituindo os links de exemplo abaixo)*
-
-> **Home - Tema Escuro**
-> 
-> ![Tela Inicial](https://placehold.co/800x400/1e293b/ffffff?text=Coloque+sua+Screenshot+Aqui)
-
-> **Tela de Detalhes**
-> 
-> ![Detalhes do Filme](https://placehold.co/800x400/1e293b/ffffff?text=Coloque+sua+Screenshot+Aqui)
-
-> **Área Privada - Favoritos**
-> 
-> ![Lista de Favoritos](https://placehold.co/800x400/1e293b/ffffff?text=Coloque+sua+Screenshot+Aqui)
-
----
-
 ## 🚀 Tecnologias Utilizadas
 
 Este projeto foi construído utilizando as seguintes ferramentas:
