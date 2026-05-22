@@ -2,13 +2,10 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 export default function Home() {
-  // 1. Iniciamos o estado dos filmes como um array vazio e o status de carregamento como true
   const [filmes, setFilmes] = useState([]);
   const [carregando, setCarregando] = useState(true);
 
-  // 2. useEffect simula o carregamento dos dados quando a página abre
   useEffect(() => {
-    // Usando o serviço 'placehold.co' que é muito mais estável que o 'via.placeholder.com'
     const filmesMock = [
       { id: 1, titulo: 'Senhor dos Anéis', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=Senhor+dos+Anéis' },
       { id: 2, titulo: 'O Hobbit', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=O+Hobbit' },
@@ -18,54 +15,29 @@ export default function Home() {
       { id: 6, titulo: 'Avatar', poster: 'https://placehold.co/300x450/1e293b/ffffff?text=Avatar' }
     ];
 
-    // O setTimeout simula a demora de uma requisição na internet (1 segundo)
     const temporizador = setTimeout(() => {
-      setFilmes(filmesMock); // Atualiza a lista com os filmes
-      setCarregando(false);  // Esconde o aviso de carregando
-    }, 1000);
+      setFilmes(filmesMock);
+      setCarregando(false);
+    }, 800);
 
-    // Limpeza de boas práticas caso o componente desmonte antes do tempo acabar
     return () => clearTimeout(temporizador);
-  }, []); // Array vazio garante que rode apenas uma vez quando a página carregar
+  }, []);
 
   return (
-    <div style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
-      <h1 style={{ textAlign: 'center', marginBottom: '2rem' }}>Em Cartaz no CineClube 🍿</h1>
+    <div className="container">
+      <h1 className="page-title">Em Cartaz no CineClube 🍿</h1>
 
-      {/* 3. Lógica de renderização condicional */}
       {carregando ? (
-        <div style={{ textAlign: 'center', marginTop: '3rem' }}>
+        <div className="empty-state" style={{ border: 'none', background: 'transparent' }}>
           <h2>Carregando os filmes... 🎬</h2>
         </div>
       ) : (
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', 
-          gap: '2rem' 
-        }}>
+        <div className="movies-grid">
           {filmes.map((filme) => (
-            /* 4. Link apontando para a página de detalhes usando o ID dinamicamente */
-            <Link 
-              key={filme.id} 
-              to={`/filme/${filme.id}`} 
-              style={{ textDecoration: 'none', color: 'inherit' }}
-            >
-              <div style={{ 
-                border: '1px solid #ccc', 
-                borderRadius: '8px',
-                overflow: 'hidden',
-                textAlign: 'center',
-                boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-                cursor: 'pointer'
-              }}>
-                <img 
-                  src={filme.poster} 
-                  alt={`Poster do filme ${filme.titulo}`} 
-                  style={{ width: '100%', display: 'block', height: 'auto' }} 
-                />
-                <h3 style={{ padding: '1rem', margin: 0, fontSize: '1.2rem' }}>
-                  {filme.titulo}
-                </h3>
+            <Link key={filme.id} to={`/filme/${filme.id}`} style={{ textDecoration: 'none' }}>
+              <div className="movie-card">
+                <img src={filme.poster} alt={filme.titulo} />
+                <h3>{filme.titulo}</h3>
               </div>
             </Link>
           ))}

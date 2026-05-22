@@ -1,41 +1,42 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { ThemeContext } from '../contexts/ThemeContext'; // Importamos o contexto criado
+import { ThemeContext } from '../contexts/ThemeContext';
+import { AuthContext } from '../contexts/AuthContext'; // Vamos usar o nome do usuário no menu!
 
 export default function Header() {
-  // Consumimos os valores do nosso contexto global usando o hook useContext
   const { tema, alternarTema } = useContext(ThemeContext);
+  const { usuario, logout } = useContext(AuthContext); // Consumimos a autenticação
 
   return (
-    <header style={{ 
-      // Ajuste sutil na cor do header baseado no tema (opcional)
-      background: tema === 'escuro' ? '#111' : '#1a1a1a', 
-      padding: '1rem 2rem', 
-      color: 'white',
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center'
-    }}>
-      <h2 style={{ margin: 0 }}>🎬 MeuCineClube</h2>
+    <header className="header">
+      <Link to="/" className="header-brand">🎬 MeuCineClube</Link>
+      
       <nav style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-        <Link to="/" style={{ color: 'white', textDecoration: 'none' }}>Home</Link>
-        <Link to="/favoritos" style={{ color: 'white', textDecoration: 'none' }}>Favoritos</Link>
-        <Link to="/login" style={{ color: 'white', textDecoration: 'none' }}>Login</Link>
+        <Link to="/">Home</Link>
+        {/* Só mostra o link de Favoritos se a pessoa estiver logada */}
+        {usuario && <Link to="/favoritos">Favoritos</Link>}
         
-        {/* Botão que chama a função de alternar tema e muda o texto dinamicamente */}
+        {/* Lógica condicional: Se estiver logado, exibe "Olá, Nome" e botão Sair. Se não, exibe Login */}
+        {usuario ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginLeft: '1rem' }}>
+            <span style={{ fontWeight: 'bold' }}>Olá, {usuario.nome}</span>
+            <button onClick={logout} className="btn btn-secondary" style={{ padding: '0.4rem 0.8rem', fontSize: '0.9rem' }}>
+              Sair
+            </button>
+          </div>
+        ) : (
+          <Link to="/login" className="btn btn-primary" style={{ padding: '0.4rem 1rem' }}>
+            Login
+          </Link>
+        )}
+        
         <button 
           onClick={alternarTema} 
-          style={{ 
-            cursor: 'pointer', 
-            padding: '0.5rem 1rem', 
-            borderRadius: '4px',
-            border: 'none',
-            background: tema === 'claro' ? '#333' : '#f9f9f9',
-            color: tema === 'claro' ? 'white' : '#333',
-            fontWeight: 'bold'
-          }}
+          className="btn btn-secondary"
+          style={{ padding: '0.4rem 0.8rem', fontSize: '1rem', borderRadius: '20px' }}
+          title="Alternar Tema"
         >
-          {tema === 'claro' ? '🌙 Modo Escuro' : '☀️ Modo Claro'}
+          {tema === 'claro' ? '🌙' : '☀️'}
         </button>
       </nav>
     </header>
